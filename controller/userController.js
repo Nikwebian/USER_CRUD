@@ -168,18 +168,6 @@ exports.resendOTP = async (req,res)=>{
      res.status(500).json({message:err.message}); 
    }
 }
-
-
-
-
-
-
-
-
-
-
-
-
 // LOGIN 
 //eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YTg1ODAxMzFlNzE2MzYxOWFkNGJiMiIsImlhdCI6MTc1NTg2NDE2MywiZXhwIjoxNzU1ODY3NzYzfQ.mQZyB0zgPSN3qS2fxLPunsrqeejQ_Umhw6Ly72HUKjk
 exports.login = async (req,res)=>{ 
