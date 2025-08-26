@@ -16,6 +16,9 @@ app.use(express.static("public"));
 app.use('/users', routeIt); 
 app.use('/product',productRouter); 
 const PORT = process.env.PORT ; 
+app.get("/", (req, res) => {
+  res.send("Backend is live 🚀");
+});
 app.listen(PORT, ()=>{ console.log(`🚀Server is Running on the Port ${PORT}`)});
 
 

@@ -23,6 +23,11 @@ exports.signup = async (req,res)=> {
       // Also check if already exists in Temp collection
     const tempExists = await TempUser.findOne({ email });
     if (tempExists) {
+        if(tempExists.blockedUntil && tempExists.blockedUntil  > Date.now()){ 
+             return res.status(403).json({ 
+message: `Account Temporarily Blocked. Try Again After ${tempExists.blockedUntil.toLocaleString()}`
+             });
+        }
       return res.status(409).json({ message: "OTP already sent. Please verify or wait for expiry." });
     }
 // ************************************************************************************************************
@@ -144,6 +149,7 @@ exports.resendOTP = async (req,res)=>{
       tempUser.blockedUntil = Date.now() + 24 * 60 * 60 * 1000; // block 24h
       tempUser.resendCount = 0; // reset after block
       await tempUser.save();
+    //   await TempUser.deleteOne({ email });
       return res.status(429).json({ message: "Resend limit reached. Try again after 24 hours." });
     }
 
